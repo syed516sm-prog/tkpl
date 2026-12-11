@@ -11,6 +11,7 @@ import {
   WarningCircle,
 } from '@phosphor-icons/react';
 import { useTournament } from '../../core/context/TournamentContext';
+import { SponsorLogo, TITLE_SPONSOR_NAME } from '../../core/components/BrandLogo';
 
 export const AdminLoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -46,29 +47,34 @@ export const AdminLoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[calc(100dvh-4rem)] bg-zinc-950 py-12 sm:py-16">
+    <div className="min-h-[calc(100dvh-4rem)] bg-transparent py-12 sm:py-16">
       <div className="mx-auto max-w-xl px-4 sm:px-6">
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-6 sm:p-8 shadow-2xl">
+        <div className="overflow-hidden rounded-2xl border border-brand-line bg-brand-surface/95 shadow-2xl backdrop-blur-xl">
+          <div className="h-1 w-full bg-gradient-to-r from-[#0057b8] via-[#e31b23] to-[#f5b700]" />
+          <div className="p-6 sm:p-8">
           {/* Header & Connection Indicator */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-5">
-            <div className="flex items-center gap-2.5 text-amber-400">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-brand-line pb-5">
+            <div className="flex items-center gap-2.5 text-brand-yellow">
               <ShieldCheck size={28} weight="duotone" />
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-amber-400">
-                  Organizer Control Desk
+                <span className="text-xs font-semibold uppercase tracking-wider text-sky-300">
+                  {TITLE_SPONSOR_NAME} Presents TKPL
                 </span>
-                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-50">
+                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
                   TKPL Admin Sign-In
                 </h1>
               </div>
             </div>
 
-            {isCloudConnected && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
-                <CloudCheck size={16} className="text-emerald-400" />
-                <span>Supabase Cloud Active</span>
-              </span>
-            )}
+            <div className="flex items-center gap-2">
+              <SponsorLogo className="h-5 w-auto" alt={TITLE_SPONSOR_NAME} />
+              {isCloudConnected && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+                  <CloudCheck size={16} className="text-emerald-400" />
+                  <span>Cloud Active</span>
+                </span>
+              )}
+            </div>
           </div>
 
           {/* Official Administrator Sign-In Form */}
@@ -140,7 +146,7 @@ export const AdminLoginPage: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm sm:text-base font-bold text-zinc-950 shadow-lg transition hover:bg-emerald-400 active:scale-[0.98] disabled:opacity-60"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-lime px-6 py-3.5 text-sm sm:text-base font-black text-brand-ink shadow-lg transition hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>
@@ -155,6 +161,7 @@ export const AdminLoginPage: React.FC = () => {
               )}
             </button>
           </form>
+          </div>
         </div>
       </div>
     </div>

@@ -9,8 +9,10 @@ import {
   SignOut,
   CloudCheck,
   ChatCircleDots,
+  Gavel,
 } from '@phosphor-icons/react';
 import { useTournament } from '../../core/context/TournamentContext';
+import { SponsorLogo, TITLE_SPONSOR_NAME } from '../../core/components/BrandLogo';
 
 export const AdminLayout: React.FC = () => {
   const location = useLocation();
@@ -25,20 +27,23 @@ export const AdminLayout: React.FC = () => {
     { path: '/admin/players', label: 'Players & Roster', icon: Users, exact: false },
     { path: '/admin/payments', label: 'Payment Ledger', icon: CurrencyInr, exact: false },
     { path: '/admin/follow-up', label: 'Pending Follow-Ups (14)', icon: ChatCircleDots, exact: false },
+    { path: '/auction', label: 'Live Auction Studio', icon: Gavel, exact: false },
     { path: '/admin/settings', label: 'Tournament Settings', icon: GearSix, exact: false },
   ];
 
   return (
-    <div className="min-h-[calc(100dvh-4rem)] bg-zinc-950 text-zinc-100">
+    <div className="min-h-[calc(100dvh-4rem)] bg-[#040b18]/92 text-slate-100">
       {/* Top Admin Context Bar */}
-      <div className="border-b border-zinc-800 bg-zinc-900/90">
+      <div className="border-b border-brand-line bg-brand-surface/95">
         <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <ShieldCheck size={20} weight="duotone" className="text-amber-400" />
-            <span className="text-xs sm:text-sm font-semibold text-zinc-200">
-              Signed in as: <strong className="text-emerald-400">{adminSession.full_name}</strong>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <SponsorLogo className="h-5 w-auto" alt={TITLE_SPONSOR_NAME} />
+            <span className="h-4 w-px bg-white/15" aria-hidden="true" />
+            <ShieldCheck size={20} weight="duotone" className="text-brand-yellow" />
+            <span className="text-xs sm:text-sm font-semibold text-slate-200">
+              Signed in as: <strong className="text-brand-yellow">{adminSession.full_name}</strong>
             </span>
-            <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase text-emerald-300">
+            <span className="rounded-md border border-sky-400/35 bg-[#0057b8]/25 px-2 py-0.5 font-mono text-[11px] font-semibold uppercase text-sky-200">
               Tournament Admin
             </span>
             {isCloudConnected && (
@@ -77,8 +82,8 @@ export const AdminLayout: React.FC = () => {
                 to={item.path}
                 className={`flex items-center gap-2 border-b-2 px-4 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
                   active
-                    ? 'border-emerald-400 text-emerald-300 bg-zinc-800/40'
-                    : 'border-transparent text-zinc-400 hover:text-zinc-200 hover:border-zinc-700'
+                    ? 'border-brand-gold text-brand-yellow bg-[#0f2140]/70'
+                    : 'border-transparent text-brand-muted hover:text-white hover:border-sky-400/30'
                 }`}
               >
                 <Icon size={17} weight={active ? 'duotone' : 'regular'} />

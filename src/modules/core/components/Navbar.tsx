@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { List, SignOut, UserPlus, X } from '@phosphor-icons/react';
+import { List, SignOut, UserPlus, X, YoutubeLogo } from '@phosphor-icons/react';
 import { useTournament } from '../context/TournamentContext';
-import { BrandMark, BrandWordmark, RoundLogo } from './BrandLogo';
+import { BrandMark, BrandWordmark, SponsorLogo } from './BrandLogo';
 import {
   InstagramIcon,
+  TKPL_YOUTUBE_URL,
   TKPL_INSTAGRAM_URL,
   SULTAN_INSTAGRAM_URL,
   NR_SPORTS_INSTAGRAM_URL,
@@ -74,23 +75,32 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`${hideInPrint ? 'no-print ' : ''}sticky top-0 z-50 border-b border-white/10 bg-[#160205]/85 backdrop-blur-xl`}
+      className={`${hideInPrint ? 'no-print ' : ''}sticky top-0 z-50 border-b border-white/10 bg-[#040d1e]/90 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,10,28,0.45)]`}
     >
+      {/* Signature Haroon Bajaj × TKPL Top Precision Stripe */}
+      <div
+        aria-hidden="true"
+        className="h-[2.5px] w-full bg-gradient-to-r from-[#0057b8] via-[#e31b23] to-[#f5b700]"
+      />
+
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-3 sm:px-6 lg:px-8">
         <Link
           to="/"
-          aria-label="T-KPL home"
+          aria-label="Haroon Bajaj Presents TKPL home"
           className="flex min-w-0 items-center gap-2 sm:gap-2.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime group"
         >
-          {/* Official Round Sultan Sports Emblem */}
-          <RoundLogo size={32} className="h-7 w-7 sm:h-9 sm:w-9 shrink-0" />
+          {/* Official Title Sponsor Lockup: Haroon Bajaj */}
+          <SponsorLogo
+            className="h-5 w-auto sm:h-7 shrink-0"
+            alt="Haroon Bajaj"
+          />
 
-          {/* Thin Vertical Divider as shown in official artwork */}
-          <span className="h-5 sm:h-7 w-[1.5px] bg-amber-400/40 shrink-0 mx-0.5" aria-hidden="true" />
+          {/* Crisp Championship Vertical Divider */}
+          <span className="h-5 sm:h-7 w-[1.5px] bg-amber-400/45 shrink-0" aria-hidden="true" />
 
-          {/* TKPL Logo & Wordmark */}
+          {/* TKPL Emblem & Wordmark */}
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-            <BrandMark size={26} className="h-6 w-6 sm:h-8 sm:w-8 shrink-0" />
+            <BrandMark size={28} className="hidden sm:inline-flex h-8 w-8 shrink-0" />
             <BrandWordmark />
           </div>
         </Link>
@@ -114,7 +124,7 @@ export const Navbar: React.FC = () => {
                   aria-hidden="true"
                   className={`absolute inset-x-3 -bottom-[3px] h-[2px] rounded-full transition-opacity ${
                     active
-                      ? 'bg-brand-lime opacity-100 shadow-[0_0_12px_rgba(182,255,46,0.8)]'
+                      ? 'bg-brand-lime opacity-100 shadow-[0_0_12px_rgba(245,183,0,0.85)]'
                       : 'opacity-0'
                   }`}
                 />
@@ -136,10 +146,21 @@ export const Navbar: React.FC = () => {
         </nav>
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2 md:ml-3 shrink-0">
+          <a
+            href={TKPL_YOUTUBE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TKPL Official YouTube Channel"
+            title="Watch Live on YouTube (@tkpl_official)"
+            className="hidden lg:inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-red-500/35 bg-red-950/30 text-brand-red transition hover:border-red-400 hover:bg-brand-red hover:text-white"
+          >
+            <YoutubeLogo size={18} weight="fill" />
+          </a>
+
           <Link
             to="/register"
             aria-current={isActive(location.pathname, '/register') ? 'page' : undefined}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-lime px-2.5 py-1.5 text-[11px] font-black tracking-wide text-brand-ink uppercase whitespace-nowrap transition hover:brightness-110 active:scale-[0.98] sm:gap-1.5 sm:px-4 sm:py-2 sm:text-[13px]"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-lime px-2.5 py-1.5 text-[11px] font-black tracking-wide text-brand-ink uppercase whitespace-nowrap shadow-[0_6px_20px_-6px_rgba(245,183,0,0.75)] transition hover:brightness-110 active:scale-[0.98] sm:gap-1.5 sm:px-4 sm:py-2 sm:text-[13px]"
           >
             <UserPlus size={13} weight="bold" className="sm:h-4 sm:w-4" />
             <span>Register<span className="hidden sm:inline"> Now</span></span>
@@ -152,7 +173,7 @@ export const Navbar: React.FC = () => {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-panel"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border border-brand-line text-zinc-200 transition hover:bg-white/5 md:hidden"
+            className="inline-flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg border border-brand-line text-slate-200 transition hover:bg-white/5 md:hidden"
           >
             {menuOpen ? <X size={18} weight="bold" /> : <List size={18} weight="bold" />}
           </button>
@@ -163,8 +184,16 @@ export const Navbar: React.FC = () => {
         id="mobile-nav-panel"
         ref={panelRef}
         hidden={!menuOpen}
-        className="border-t border-brand-line/80 bg-brand-ink/95 px-4 pb-4 pt-2 md:hidden"
+        className="border-t border-brand-line/80 bg-brand-ink/95 px-4 pb-4 pt-3 md:hidden"
       >
+        {/* Title Sponsor Banner inside Mobile Drawer */}
+        <div className="mb-3 flex items-center justify-between rounded-xl border border-sky-400/20 bg-[#081a38]/80 px-3 py-2">
+          <span className="text-[10px] font-bold tracking-[0.18em] text-sky-300 uppercase">
+            Title Sponsor
+          </span>
+          <SponsorLogo className="h-6 w-auto" alt="Haroon Bajaj" />
+        </div>
+
         <nav aria-label="Mobile navigation" className="flex flex-col">
           {links.map((link) => {
             const active = link.isActive(location.pathname);
@@ -175,7 +204,7 @@ export const Navbar: React.FC = () => {
                 aria-current={active ? 'page' : undefined}
                 className={`flex items-center justify-between rounded-xl px-3 py-3 text-sm font-medium transition ${
                   active
-                    ? 'bg-brand-lime/10 text-white'
+                    ? 'bg-brand-lime/15 text-white'
                     : 'text-brand-muted hover:bg-white/5 hover:text-white'
                 }`}
               >
@@ -199,9 +228,18 @@ export const Navbar: React.FC = () => {
           )}
 
           <div className="mt-3 pt-3 border-t border-white/10 flex flex-col gap-2">
-            <span className="px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-pink-400">
-              Official Instagram
+            <span className="px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-300">
+              Official Channels
             </span>
+            <a
+              href={TKPL_YOUTUBE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 rounded-xl border border-red-500/40 bg-brand-red/90 py-2.5 px-3 text-xs font-black tracking-wide text-white uppercase shadow-md transition hover:brightness-110"
+            >
+              <YoutubeLogo size={16} weight="fill" />
+              <span>Subscribe on YouTube (@tkpl_official)</span>
+            </a>
             <div className="grid grid-cols-3 gap-1.5">
               <a
                 href={TKPL_INSTAGRAM_URL}

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowSquareOut, MapPin, CheckCircle, QrCode, X } from '@phosphor-icons/react';
+import { ArrowSquareOut, MapPin, CheckCircle, QrCode, X, YoutubeLogo, Broadcast } from '@phosphor-icons/react';
 import { BrandMark, RoundLogo, NrLogo } from './BrandLogo';
 import {
   InstagramIcon,
+  TKPL_YOUTUBE_URL,
   TKPL_INSTAGRAM_URL,
   SULTAN_INSTAGRAM_URL,
   NR_SPORTS_INSTAGRAM_URL,
@@ -22,27 +23,63 @@ export const SocialShowcase: React.FC = () => {
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
         <div className="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 rounded-full border border-pink-500/35 bg-pink-500/10 px-3.5 py-1 text-[11px] font-bold tracking-[0.24em] text-pink-400 uppercase shadow-[0_0_20px_rgba(236,72,153,0.15)]">
-            <InstagramIcon className="h-3.5 w-3.5 text-pink-400" />
-            <span>Official Instagram Channels</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-red-500/35 bg-red-500/10 px-3.5 py-1 text-[11px] font-bold tracking-[0.24em] text-red-300 uppercase shadow-[0_0_20px_rgba(227,27,35,0.18)]">
+            <Broadcast size={14} weight="fill" className="text-brand-red" />
+            <span>Official YouTube &amp; Instagram Channels</span>
           </div>
 
           <h2 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.6)]">
-            Follow The{' '}
-            <span className="bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888] bg-clip-text text-transparent">
-              Action
-            </span>
+            Watch &amp; Follow{' '}
+            <span className="brand-text-gradient">The Action</span>
           </h2>
 
-          <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-zinc-300">
-            Follow the official TKPL league channel, Sultan Sports Kadapa, and NR Sports Vempalli for real-time player auction bids, match reels, daily fixtures, and exclusive tournament updates.
+          <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base font-medium leading-relaxed text-slate-300">
+            Subscribe to the official TKPL YouTube channel for live auction &amp; match streams, and follow our Instagram pages for daily fixtures, player reels, and tournament updates.
           </p>
+        </div>
+
+        {/* Featured Widescreen YouTube Live Broadcast Banner */}
+        <div className="mb-6 overflow-hidden rounded-3xl border border-red-500/35 bg-gradient-to-r from-[#1a0a16]/95 via-[#091b3b]/95 to-[#06132b]/95 shadow-[0_20px_55px_rgba(0,12,35,0.7)] backdrop-blur-xl transition-all duration-300 hover:border-red-400/60 hover:shadow-[0_0_40px_rgba(227,27,35,0.22)]">
+          <div
+            aria-hidden="true"
+            className="h-1 w-full bg-gradient-to-r from-[#e31b23] via-[#ff4d4d] to-[#f5b700]"
+          />
+          <div className="flex flex-col items-center justify-between gap-6 p-6 sm:p-8 lg:flex-row">
+            <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
+              <div className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-red-400/40 bg-brand-red text-white shadow-[0_12px_30px_rgba(227,27,35,0.5)]">
+                <YoutubeLogo size={36} weight="fill" />
+              </div>
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-red-400/40 bg-red-500/15 px-2.5 py-0.5 text-[10px] font-extrabold tracking-[0.2em] text-red-300 uppercase">
+                  <span className="h-1.5 w-1.5 rounded-full bg-red-400 animate-ping" />
+                  <span>Official Live Broadcast Partner</span>
+                </div>
+                <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-black tracking-tight text-white uppercase">
+                  TKPL Official YouTube Channel
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm text-slate-300">
+                  <span className="font-mono font-bold text-red-300">@tkpl_official</span> · Live Mega Player Auction, Selection Trials &amp; Full HD Match Broadcasts
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={TKPL_YOUTUBE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/yt inline-flex w-full shrink-0 items-center justify-center gap-2.5 rounded-2xl bg-brand-red px-6 py-3.5 text-xs sm:text-sm font-black tracking-wider text-white uppercase shadow-[0_12px_30px_-8px_rgba(227,27,35,0.85)] transition hover:brightness-110 active:scale-[0.98] lg:w-auto"
+            >
+              <YoutubeLogo size={20} weight="fill" />
+              <span>Subscribe on YouTube</span>
+              <ArrowSquareOut size={16} weight="bold" className="transition-transform group-hover/yt:translate-x-0.5" />
+            </a>
+          </div>
         </div>
 
         {/* 3-Card Grid */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {/* Card 1: TKPL Official Tournament */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#1a0814]/90 via-zinc-950/95 to-black/95 p-6 sm:p-7 shadow-[0_16px_45px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-300 hover:border-pink-500/40 hover:shadow-[0_0_35px_rgba(236,72,153,0.2)]">
+          <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#091c3e]/90 via-[#051024]/95 to-[#030916]/95 p-6 sm:p-7 shadow-[0_16px_45px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-300 hover:border-pink-500/40 hover:shadow-[0_0_35px_rgba(236,72,153,0.2)]">
             {/* Top decorative gradient sheen */}
             <div
               aria-hidden="true"
@@ -132,7 +169,7 @@ export const SocialShowcase: React.FC = () => {
           </div>
 
           {/* Card 2: Sultan Sports Kadapa */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#1a0814]/90 via-zinc-950/95 to-black/95 p-6 sm:p-7 shadow-[0_16px_45px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-300 hover:border-pink-500/40 hover:shadow-[0_0_35px_rgba(236,72,153,0.2)]">
+          <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#091c3e]/90 via-[#051024]/95 to-[#030916]/95 p-6 sm:p-7 shadow-[0_16px_45px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-300 hover:border-pink-500/40 hover:shadow-[0_0_35px_rgba(236,72,153,0.2)]">
             {/* Top decorative gradient sheen */}
             <div
               aria-hidden="true"
@@ -252,7 +289,7 @@ export const SocialShowcase: React.FC = () => {
           </div>
 
           {/* Card 3: NR Sports Vempalli */}
-          <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#1a0814]/90 via-zinc-950/95 to-black/95 p-6 sm:p-7 shadow-[0_16px_45px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-300 hover:border-pink-500/40 hover:shadow-[0_0_35px_rgba(236,72,153,0.2)]">
+          <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#091c3e]/90 via-[#051024]/95 to-[#030916]/95 p-6 sm:p-7 shadow-[0_16px_45px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-all duration-300 hover:border-pink-500/40 hover:shadow-[0_0_35px_rgba(236,72,153,0.2)]">
             {/* Top decorative gradient sheen */}
             <div
               aria-hidden="true"

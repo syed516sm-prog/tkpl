@@ -1,7 +1,8 @@
 import React from 'react';
-import { ArrowSquareOut } from '@phosphor-icons/react';
+import { ArrowSquareOut, YoutubeLogo } from '@phosphor-icons/react';
 import { BrandMark, RoundLogo, NrLogo } from './BrandLogo';
 
+export const TKPL_YOUTUBE_URL = 'https://www.youtube.com/@tkpl_official';
 export const TKPL_INSTAGRAM_URL =
   'https://www.instagram.com/tkpl_gurulazer_tennisball_kpl?exln=Ym8wdzZyMGU1NjNl';
 export const SULTAN_INSTAGRAM_URL =
@@ -27,37 +28,62 @@ interface InstagramFollowSectionProps {
 
 export const InstagramFollowSection: React.FC<InstagramFollowSectionProps> = ({
   className = '',
-  variant = 'receipt',
 }) => {
   return (
     <div
-      className={`rounded-2xl border border-pink-500/30 bg-gradient-to-br from-zinc-950 via-[#1a0714] to-zinc-950 p-5 sm:p-6 shadow-xl ${className}`}
+      className={`rounded-2xl border border-sky-400/25 bg-gradient-to-br from-[#061229] via-[#0a1c3f] to-[#040c1c] p-5 sm:p-6 shadow-xl ${className}`}
     >
-      <div className="flex items-center gap-2.5 text-pink-400">
-        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white shadow-md">
-          <InstagramIcon className="h-4.5 w-4.5" />
+      <div className="flex items-center gap-2.5 text-brand-yellow">
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-red text-white shadow-md">
+          <YoutubeLogo size={18} weight="fill" />
         </span>
         <div>
-          <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-pink-400">
-            Official Instagram Channels
+          <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-sky-300">
+            Official YouTube &amp; Instagram Channels
           </span>
           <h4 className="text-base sm:text-lg font-extrabold text-white">
-            Follow for Auction Bids &amp; Match Highlights!
+            Watch Live Broadcasts &amp; Follow Match Updates
           </h4>
         </div>
       </div>
 
-      <p className="mt-2.5 text-xs sm:text-sm text-zinc-300 leading-relaxed">
-        Don’t miss out! Team owner auction bids, player feature reels, live match photos, and schedule announcements are posted directly on our Instagram pages.
+      <p className="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        Subscribe to our official YouTube channel for live auction coverage and HD match streams, and follow our Instagram pages for daily fixtures and player reels.
       </p>
 
-      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {/* TKPL Official League Handle */}
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {/* TKPL Official YouTube Channel */}
+        <a
+          href={TKPL_YOUTUBE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative flex items-center justify-between gap-3 rounded-xl border border-red-500/35 bg-red-950/25 p-3.5 transition-all hover:border-red-400 hover:bg-red-950/45 active:scale-[0.98]"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-red text-white shadow-md">
+              <YoutubeLogo size={18} weight="fill" />
+            </span>
+            <div className="min-w-0">
+              <span className="block text-xs font-black text-white group-hover:text-red-300">
+                TKPL Official YouTube
+              </span>
+              <span className="block truncate text-[11px] font-mono text-red-200/90">
+                @tkpl_official · Live Stream
+              </span>
+            </div>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-red px-3 py-1.5 text-[11px] font-bold text-white shadow-md transition-transform group-hover:scale-105">
+            <span>Subscribe</span>
+            <ArrowSquareOut size={13} weight="bold" />
+          </span>
+        </a>
+
+        {/* TKPL Official League Instagram */}
         <a
           href={TKPL_INSTAGRAM_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5 transition-all hover:border-pink-500/60 hover:bg-gradient-to-r hover:from-pink-950/40 hover:to-zinc-900 active:scale-[0.98]"
+          className="group relative flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5 transition-all hover:border-pink-500/60 hover:bg-gradient-to-r hover:from-pink-950/40 hover:to-slate-900 active:scale-[0.98]"
         >
           <div className="flex items-center gap-3 min-w-0">
             <BrandMark size={32} />
@@ -65,7 +91,7 @@ export const InstagramFollowSection: React.FC<InstagramFollowSectionProps> = ({
               <span className="block text-xs font-black text-amber-300 group-hover:text-amber-200">
                 T-KPL Official
               </span>
-              <span className="block truncate text-[11px] font-mono text-zinc-300">
+              <span className="block truncate text-[11px] font-mono text-slate-300">
                 @tkpl_gurulazer...
               </span>
             </div>
@@ -81,7 +107,7 @@ export const InstagramFollowSection: React.FC<InstagramFollowSectionProps> = ({
           href={SULTAN_INSTAGRAM_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5 transition-all hover:border-pink-500/60 hover:bg-gradient-to-r hover:from-pink-950/40 hover:to-zinc-900 active:scale-[0.98]"
+          className="group relative flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5 transition-all hover:border-pink-500/60 hover:bg-gradient-to-r hover:from-pink-950/40 hover:to-slate-900 active:scale-[0.98]"
         >
           <div className="flex items-center gap-3 min-w-0">
             <RoundLogo size={32} />
@@ -89,7 +115,7 @@ export const InstagramFollowSection: React.FC<InstagramFollowSectionProps> = ({
               <span className="block text-xs font-black text-white group-hover:text-amber-300">
                 Sultan Sports Kadapa
               </span>
-              <span className="block truncate text-[11px] font-mono text-zinc-300">
+              <span className="block truncate text-[11px] font-mono text-slate-300">
                 @sultansports_kadapa
               </span>
             </div>
@@ -105,7 +131,7 @@ export const InstagramFollowSection: React.FC<InstagramFollowSectionProps> = ({
           href={NR_SPORTS_INSTAGRAM_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5 transition-all hover:border-pink-500/60 hover:bg-gradient-to-r hover:from-pink-950/40 hover:to-zinc-900 active:scale-[0.98]"
+          className="group relative flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5 transition-all hover:border-pink-500/60 hover:bg-gradient-to-r hover:from-pink-950/40 hover:to-slate-900 active:scale-[0.98]"
         >
           <div className="flex items-center gap-3 min-w-0">
             <NrLogo size={32} />
@@ -113,7 +139,7 @@ export const InstagramFollowSection: React.FC<InstagramFollowSectionProps> = ({
               <span className="block text-xs font-black text-white group-hover:text-brand-lime">
                 NR Sports Vempalli
               </span>
-              <span className="block truncate text-[11px] font-mono text-zinc-300">
+              <span className="block truncate text-[11px] font-mono text-slate-300">
                 @nr_sports_vempalli
               </span>
             </div>

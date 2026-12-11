@@ -22,6 +22,7 @@ import type { BattingHand, BowlingStyle, PlayingRole, RegistrationFormInput } fr
 import { buildPayPrompt, fetchPaymentGatewayHealth } from '../../core/lib/paymentApi';
 import { runRegistrationPayment } from '../../core/lib/checkout';
 import type { RegistrationSubmitResponse } from '../../core/context/TournamentContext';
+import { SponsorLogo, TITLE_SPONSOR_NAME } from '../../core/components/BrandLogo';
 
 const PENDING_STORAGE_KEY = 'tkpl_pending_registration';
 
@@ -365,7 +366,7 @@ export const RegisterPage: React.FC = () => {
                 type="button"
                 onClick={handlePay}
                 disabled={isPaying}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-lime px-6 py-3.5 text-sm font-black tracking-wide text-brand-ink uppercase shadow-[0_16px_40px_-16px_rgba(182,255,46,0.85)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-lime px-6 py-3.5 text-sm font-black tracking-wide text-brand-ink uppercase shadow-[0_16px_40px_-14px_rgba(245,183,0,0.85)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.98]"
               >
                 <LockSimple size={17} weight="bold" />
                 <span>
@@ -402,37 +403,45 @@ export const RegisterPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-[calc(100dvh-4rem)] bg-zinc-950 py-10 sm:py-14">
+    <div className="min-h-[calc(100dvh-4rem)] bg-transparent py-10 sm:py-14">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         {/* Header Card */}
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-5">
+        <div className="overflow-hidden rounded-2xl border border-brand-line bg-brand-surface/95 shadow-[0_20px_55px_rgba(0,12,35,0.65)] backdrop-blur-xl">
+          <div className="h-1 w-full bg-gradient-to-r from-[#0057b8] via-[#e31b23] to-[#f5b700]" />
+          <div className="p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-brand-line pb-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-[#0057b8]/20 px-3 py-1">
+                <SponsorLogo className="h-4 w-auto" alt={TITLE_SPONSOR_NAME} />
+                <span className="text-[10px] font-extrabold tracking-[0.18em] text-brand-yellow uppercase">
+                  Title Sponsor
+                </span>
+              </div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
                 {settings.season}
               </p>
-              <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-50">
+              <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                 Player Registration Form
               </h1>
             </div>
             <div className="flex items-center gap-3">
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-right">
-                <span className="block text-[11px] font-medium text-emerald-300">
+              <div className="rounded-xl border border-amber-400/35 bg-amber-400/10 px-3.5 py-2 text-right">
+                <span className="block text-[11px] font-semibold text-brand-yellow">
                   Registration Fee
                 </span>
-                <span className="text-lg font-bold text-zinc-50">
+                <span className="text-lg font-extrabold text-white">
                   {formatInrFromPaise(settings.fee_paise)}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-zinc-300">
+          <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-300">
             <span className="inline-flex items-center gap-1.5">
               <CalendarBlank size={15} className="text-amber-400" />
               <span>
                 Deadline:{' '}
-                <strong className="text-zinc-100">
+                <strong className="text-white">
                   {new Date(settings.deadline).toLocaleString('en-IN', {
                     dateStyle: 'medium',
                     timeStyle: 'short',
@@ -442,18 +451,19 @@ export const RegisterPage: React.FC = () => {
               </span>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <LockSimple size={15} className="text-emerald-400" />
+              <LockSimple size={15} className="text-sky-400" />
               <span>
-                Pay online securely · <strong className="text-zinc-100">UPI (PhonePe, GPay, Paytm)</strong>
+                Pay online securely · <strong className="text-white">UPI (PhonePe, GPay, Paytm)</strong>
               </span>
             </span>
           </div>
-          <p className="mt-3 text-xs text-zinc-500">
+          <p className="mt-3 text-xs text-brand-muted">
             By registering you agree to our{' '}
             <Link to="/policies/terms" className="underline hover:text-brand-lime">Terms</Link>,{' '}
             <Link to="/policies/refund" className="underline hover:text-brand-lime">Refund Policy</Link> and{' '}
             <Link to="/policies/privacy" className="underline hover:text-brand-lime">Privacy Policy</Link>.
           </p>
+          </div>
         </div>
 
         {/* Closed / Deadline Alert */}

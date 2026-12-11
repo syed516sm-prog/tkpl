@@ -98,7 +98,7 @@ export const OrganizerShowcase: React.FC = () => {
       {/* Section Header */}
       <div className="mx-auto max-w-3xl text-center">
         {/* Eyebrow Badge */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-brand-lime/35 bg-brand-lime/10 px-3.5 py-1 text-[11px] font-bold tracking-[0.24em] text-brand-lime uppercase shadow-[0_0_20px_rgba(182,255,46,0.15)]">
+        <div className="inline-flex items-center gap-2 rounded-full border border-brand-lime/35 bg-brand-lime/10 px-3.5 py-1 text-[11px] font-bold tracking-[0.24em] text-brand-lime uppercase shadow-[0_0_20px_rgba(245,183,0,0.18)]">
           <Sparkle size={13} weight="fill" className="text-brand-lime animate-pulse" />
           <span>Official League Leadership</span>
         </div>
@@ -109,13 +109,13 @@ export const OrganizerShowcase: React.FC = () => {
         </h2>
 
         {/* Clear Subtitle */}
-        <p className="mx-auto mt-3 max-w-lg text-sm sm:text-base font-medium leading-relaxed text-zinc-300">
-          Official tournament sponsors and authorized coordinators. Contact directly for verified
+        <p className="mx-auto mt-3 max-w-lg text-sm sm:text-base font-medium leading-relaxed text-slate-300">
+          Official tournament organizers and authorized coordinators. Contact directly for verified
           player entry support, slot confirmation, and tournament details.
         </p>
 
         {/* Interactive Organizer Tabs */}
-        <div className="mt-6 inline-flex rounded-full border border-white/15 bg-black/50 p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.4)] backdrop-blur-xl">
+        <div className="mt-6 inline-flex rounded-full border border-white/15 bg-[#040d1e]/80 p-1.5 shadow-[0_8px_24px_rgba(0,10,28,0.45)] backdrop-blur-xl">
           {SLIDES.map((slide, slideIndex) => {
             const active = slideIndex === index;
             return (
@@ -125,8 +125,8 @@ export const OrganizerShowcase: React.FC = () => {
                 onClick={() => setIndex(slideIndex)}
                 className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 ${
                   active
-                    ? 'bg-brand-lime text-brand-ink shadow-[0_4px_16px_rgba(182,255,46,0.4)] font-black'
-                    : 'text-zinc-300 hover:text-white hover:bg-white/5'
+                    ? 'bg-brand-lime text-brand-ink shadow-[0_4px_16px_rgba(245,183,0,0.4)] font-black'
+                    : 'text-slate-300 hover:text-white hover:bg-white/5'
                 }`}
               >
                 <span className={`h-2 w-2 rounded-full ${active ? 'bg-brand-ink' : 'bg-brand-lime/60'}`} />
@@ -201,7 +201,7 @@ export const OrganizerShowcase: React.FC = () => {
                   <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                     <a
                       href={`tel:${slide.phone}`}
-                      className="group/call inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-black/70 px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-[0_6px_20px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all duration-300 hover:border-brand-lime hover:bg-brand-lime hover:text-brand-ink hover:shadow-[0_0_25px_rgba(182,255,46,0.6)] active:scale-95"
+                      className="group/call inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-black/70 px-4 py-2 text-xs sm:text-sm font-bold text-white shadow-[0_6px_20px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all duration-300 hover:border-brand-lime hover:bg-brand-lime hover:text-brand-ink hover:shadow-[0_0_25px_rgba(245,183,0,0.55)] active:scale-95"
                     >
                       <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/10 transition-colors group-hover/call:bg-black/15">
                         <PhoneCall size={13} weight="fill" className="text-brand-lime group-hover/call:text-brand-ink" />
@@ -228,10 +228,10 @@ export const OrganizerShowcase: React.FC = () => {
 
           {/* Top Bar Floating Badges */}
           <div className="pointer-events-none absolute inset-x-0 top-0 p-3 sm:p-4 z-10 flex items-center justify-between">
-            <div className="flex items-center gap-1.5 rounded-full border border-white/15 bg-black/60 px-3 py-1 backdrop-blur-md shadow-md">
-              <span className="h-2 w-2 rounded-full bg-brand-lime shadow-[0_0_8px_rgba(182,255,46,0.9)]" />
+            <div className="flex items-center gap-1.5 rounded-full border border-white/15 bg-[#040d1e]/75 px-3 py-1 backdrop-blur-md shadow-md">
+              <span className="h-2 w-2 rounded-full bg-brand-lime shadow-[0_0_8px_rgba(245,183,0,0.9)]" />
               <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-white">
-                T-KPL Kadapa
+                Haroon Bajaj · TKPL
               </span>
             </div>
 
@@ -270,7 +270,7 @@ export const OrganizerShowcase: React.FC = () => {
               onClick={() => setIndex(i)}
               aria-label={`Go to slide ${i + 1}`}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === index ? 'w-8 bg-brand-lime shadow-[0_0_8px_rgba(182,255,46,0.8)]' : 'w-2 bg-white/20 hover:bg-white/40'
+                i === index ? 'w-8 bg-brand-lime shadow-[0_0_8px_rgba(245,183,0,0.8)]' : 'w-2 bg-white/20 hover:bg-white/40'
               }`}
             />
           ))}

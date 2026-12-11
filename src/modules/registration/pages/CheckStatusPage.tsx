@@ -23,6 +23,7 @@ import {
   RoleLabel,
 } from '../../core/components/StatusBadge';
 import { InstagramFollowSection } from '../../core/components/InstagramFollowSection';
+import { SponsorLogo, TITLE_SPONSOR_NAME } from '../../core/components/BrandLogo';
 
 interface PrefillLocationState {
   prefillRegNo?: string;
@@ -222,20 +223,30 @@ export const CheckStatusPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[calc(100dvh-4rem)] bg-zinc-950 py-10 sm:py-14">
+    <div className="min-h-[calc(100dvh-4rem)] bg-transparent py-10 sm:py-14">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/90 p-6 sm:p-8">
-          <div className="flex items-center gap-2.5 text-emerald-400">
-            <Ticket size={24} weight="duotone" />
-            <span className="text-xs font-semibold uppercase tracking-wider">
-              Player Ticket & Entry Locker
-            </span>
+        <div className="overflow-hidden rounded-2xl border border-brand-line bg-brand-surface/95 shadow-[0_20px_55px_rgba(0,12,35,0.65)] backdrop-blur-xl">
+          <div className="h-1 w-full bg-gradient-to-r from-[#0057b8] via-[#e31b23] to-[#f5b700]" />
+          <div className="p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 text-brand-yellow">
+              <Ticket size={24} weight="duotone" />
+              <span className="text-xs font-semibold uppercase tracking-wider">
+                Player Ticket &amp; Entry Locker
+              </span>
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-[#0057b8]/20 px-3 py-1">
+              <SponsorLogo className="h-4 w-auto" alt={TITLE_SPONSOR_NAME} />
+              <span className="text-[10px] font-bold tracking-wider text-sky-200 uppercase">
+                Presents TKPL
+              </span>
+            </div>
           </div>
-          <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-50">
-            Find My Ticket & Registration
+          <h1 className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Find My Ticket &amp; Registration
           </h1>
-          <p className="mt-2 text-sm text-zinc-300 leading-relaxed">
-            Enter your registration details below to download your official T-KPL tournament entry pass or check your entry status.
+          <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+            Enter your registration details below to download your official Haroon Bajaj Presents TKPL entry pass or check your entry status.
           </p>
 
           {/* Quick Demo Fill Bar for Testing (Only shown in offline demo mode) */}
@@ -430,6 +441,7 @@ export const CheckStatusPage: React.FC = () => {
               )}
             </button>
           </form>
+          </div>
         </div>
 
         {/* Lookup Error */}

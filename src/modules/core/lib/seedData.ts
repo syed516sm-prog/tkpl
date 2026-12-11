@@ -7,10 +7,10 @@ import type {
 
 export const INITIAL_TOURNAMENT_SETTINGS: TournamentSettings = {
   id: 1,
-  tournament_name: 'T-KPL · Tennis Ball Kadapa Premier League',
+  tournament_name: 'Haroon Bajaj Presents TKPL · Kadapa Premier League',
   organizer_line: 'SULTAN SPORTS (KADAPA) · 9110744945',
   partner_line: 'NR SPORTS (VEMPALLI) · 8919155512',
-  season: 'Grand Launch · Guru Laser Ball League',
+  season: 'Season 1 · Guru Lazer Red Hard Tennis',
   fee_paise: 39900, // ₹399/- as per official launch poster
   currency: 'INR',
   upi_id: 'sultansports.tkpl@upi',

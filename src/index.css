@@ -1,14 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-lime: #b6ff2e;
-  --color-brand-yellow: #ffd21e;
-  --color-brand-red: #e11d48;
-  --color-brand-ink: #100204;
-  --color-brand-surface: #190508;
-  --color-brand-surface-2: #24080e;
-  --color-brand-line: #3d0d14;
-  --color-brand-muted: #b89a9e;
+  /* Haroon Bajaj Presents TKPL — Deep Stadium Navy, Bajaj Royal Blue & Championship Gold */
+  --color-brand-lime: #f5b700;
+  --color-brand-gold: #f5b700;
+  --color-brand-yellow: #ffd447;
+  --color-brand-blue: #0057b8;
+  --color-brand-blue-light: #3b95ff;
+  --color-brand-red: #e31b23;
+  --color-brand-ink: #040b18;
+  --color-brand-surface: #08152b;
+  --color-brand-surface-2: #0f2140;
+  --color-brand-line: #1a3560;
+  --color-brand-muted: #93accb;
 
   --font-display: 'Barlow Condensed', 'Segoe UI Black', system-ui, -apple-system, sans-serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -17,11 +21,12 @@
 @layer base {
   :root {
     color-scheme: dark;
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: #140104;
-    color: #f4f4f5;
+    background-color: #040b18;
+    color: #f1f5f9;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -30,7 +35,14 @@
 
 @layer utilities {
   .brand-text-gradient {
-    background-image: linear-gradient(100deg, var(--color-brand-yellow), var(--color-brand-lime) 55%, var(--color-brand-yellow));
+    background-image: linear-gradient(100deg, #ffe27a 0%, #f5b700 50%, #ff9f1c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .sponsor-text-gradient {
+    background-image: linear-gradient(100deg, #60a5fa 0%, #ffffff 48%, #ffd447 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -39,8 +51,8 @@
   .brand-beam {
     background: linear-gradient(
       to bottom,
-      rgb(255 255 255 / 0.16),
-      rgb(182 255 46 / 0.07) 45%,
+      rgb(255 255 255 / 0.14),
+      rgb(59 149 255 / 0.08) 48%,
       transparent 100%
     );
     filter: blur(2px);

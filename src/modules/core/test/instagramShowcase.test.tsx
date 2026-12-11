@@ -3,6 +3,7 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import {
+  TKPL_YOUTUBE_URL,
   TKPL_INSTAGRAM_URL,
   SULTAN_INSTAGRAM_URL,
   NR_SPORTS_INSTAGRAM_URL,
@@ -17,6 +18,7 @@ describe('Instagram Channels & Social Showcase', () => {
     );
     expect(SULTAN_INSTAGRAM_URL).toContain('sultansports_kadapa');
     expect(TKPL_INSTAGRAM_URL).toContain('tkpl_gurulazer_tennisball_kpl');
+    expect(TKPL_YOUTUBE_URL).toBe('https://www.youtube.com/@tkpl_official');
   });
 
   it('renders all three channels in the SocialShowcase on the home page', () => {
@@ -39,6 +41,9 @@ describe('Instagram Channels & Social Showcase', () => {
 
     const sultanLink = links.find((l) => l.getAttribute('href') === SULTAN_INSTAGRAM_URL);
     expect(sultanLink).toBeDefined();
+
+    const youtubeLink = links.find((l) => l.getAttribute('href') === TKPL_YOUTUBE_URL);
+    expect(youtubeLink).toBeDefined();
   });
 
   it('opens and closes the QR Code modal for NR Sports Instagram', () => {
@@ -76,6 +81,7 @@ describe('Instagram Channels & Social Showcase', () => {
       </MemoryRouter>
     );
 
+    expect(screen.getByText('TKPL Official YouTube')).toBeInTheDocument();
     expect(screen.getByText('T-KPL Official')).toBeInTheDocument();
     expect(screen.getByText('Sultan Sports Kadapa')).toBeInTheDocument();
     expect(screen.getByText('NR Sports Vempalli')).toBeInTheDocument();
