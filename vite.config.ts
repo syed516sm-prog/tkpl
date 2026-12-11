@@ -1,8 +1,9 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-// @ts-expect-error local mjs server module
-import { handleAuctionApiRequest } from './scripts/auction_server.mjs';
 
 export default defineConfig({
   plugins: [
@@ -10,14 +11,25 @@ export default defineConfig({
     tailwindcss(),
     {
       name: 'tkpl-local-auction-api',
-      configureServer(server) {
-        server.middlewares.use((req, res, next) => {
-          if (req.url?.startsWith('/api/auction/')) {
-            const handled = handleAuctionApiRequest(req, res, 5173);
-            if (handled) return;
-          }
-          next();
-        });
+      async configureServer(server) {
+        const scriptPath = path.resolve(process.cwd(), 'scripts', 'auction_server.mjs');
+        if (!fs.existsSync(scriptPath)) return;
+
+        try {
+          const mod = await import(pathToFileURL(scriptPath).href);
+          const handleAuctionApiRequest = mod?.handleAuctionApiRequest;
+          if (typeof handleAuctionApiRequest !== 'function') return;
+
+          server.middlewares.use((req, res, next) => {
+            if (req.url?.startsWith('/api/auction/')) {
+              const handled = handleAuctionApiRequest(req, res, 5173);
+              if (handled) return;
+            }
+            next();
+          });
+        } catch {
+          // Local offline auction server is optional outside local dev
+        }
       },
     },
   ],
